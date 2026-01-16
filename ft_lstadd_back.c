@@ -6,7 +6,7 @@
 /*   By: bastalze <bastalze@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 16:16:36 by bastalze          #+#    #+#             */
-/*   Updated: 2026/01/15 17:46:47 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/01/16 19:08:16 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include <libft.h>
@@ -24,9 +24,4 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	}
 	else
 		*lst = new;
-}
-
-int main()
-{
-	
 }
