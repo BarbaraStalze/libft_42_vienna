@@ -6,19 +6,19 @@
 /*   By: bastalze <bastalze@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 15:51:56 by bastalze          #+#    #+#             */
-/*   Updated: 2026/01/14 16:15:53 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/01/19 16:59:13 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include <libft.h>
 
 t_list	*ft_lstlast(t_list *lst)
 {
-	t_list	*currentNode;
+	t_list	*currentnode;
 
-	currentNode = lst;
+	currentnode = lst;
 	if (!lst)
 		return (0);
-	while (currentNode->next != NULL)
-		currentNode = currentNode->next;
-	return (currentNode);
+	while (currentnode->next != NULL)
+		currentnode = currentnode->next;
+	return (currentnode);
 }

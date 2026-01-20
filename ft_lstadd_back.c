@@ -6,21 +6,21 @@
 /*   By: bastalze <bastalze@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 16:16:36 by bastalze          #+#    #+#             */
-/*   Updated: 2026/01/16 19:08:16 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/01/19 16:56:26 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include <libft.h>
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	t_list	*lastNode;
+	t_list	*lastnode;
 
 	if (!lst || !new)
 		return (NULL);
 	if (*lst)
 	{
-		lastNode = ft_lstlast(*lst);
-		lastNode->next = new;
+		lastnode = ft_lstlast(*lst);
+		lastnode->next = new;
 	}
 	else
 		*lst = new;
