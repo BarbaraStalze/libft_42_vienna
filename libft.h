@@ -6,10 +6,9 @@
 /*   By: bastalze <bastalze@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 12:33:49 by bastalze          #+#    #+#             */
-/*   Updated: 2026/01/20 12:29:03 by bastalze         ###   ########.fr       */
+/*   Updated: 2026/01/20 12:49:01 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #ifndef LIBFT_H
 # define LIBFT_H
 
