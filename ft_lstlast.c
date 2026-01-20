@@ -9,7 +9,7 @@
 /*   Updated: 2026/01/19 16:59:13 by bastalze         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include <libft.h>
+#include "libft.h"
 
 t_list	*ft_lstlast(t_list *lst)
 {

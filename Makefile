@@ -2,7 +2,7 @@
 
 NAME = libft.a
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -MMD -MP
 OBJFILES = $(SOURCES:.c=.o)
 OBJFILESB = $(SOURCESB:.c=.o)
 SOURCES = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c ft_isprint.c ft_strlen.c \
@@ -15,23 +15,28 @@ SOURCES = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c ft_isprint.c ft_st
 SOURCESB = ft_lstnew.c ft_lstadd_front.c ft_lstsize.c ft_lstlast.c ft_lstadd_back.c \
 		ft_lstdelone.c ft_lstclear.c ft_lstiter.c ft_lstmap.c \
 
-$(NAME) : $(OBJFILES)
-	ar rcs $(@) $(?)
-
-$(NAMEB) : $(OBJFILESB)
-	ar rcs $(@) $(?)
-
-%.o : %.c libft.h
-	$(CC) $(CFLAGS) -c $< -o $@
+DEPS = $(SOURCES:.c=.d)
+DEPSB = $(SOURCESB:.c=.d)
 
 all: $(NAME)
 
-bonus: $(NAME) $(NAMEB)
+$(NAME) : $(OBJFILES)
+	ar rcs $(@) $(?)
+
+bonus : $(NAME) $(OBJFILESB)
+	ar rcs $(^)
+	touch .bonus
+
+.bonus: bonus
 
 clean:
-	rm -f $(OBJFILES) $(OBJFILESB)
+	rm -f $(OBJFILES) $(OBJFILESB) 
 
 fclean:clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(DEPS) $(DEPSB) .bonus
 
 re:fclean all
+
+.PHONY: all bonus clean fclean re
+
+-include $(DEPS) $(DEPSB)
